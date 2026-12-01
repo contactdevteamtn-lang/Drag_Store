@@ -264,7 +264,7 @@ export const ar: Resources = {
     loginImageHelp:
       "ضع صورة لمحلك (الواجهة، الرفوف…). PNG أو JPEG أو WebP: يتم تصغيرها وحفظها في القاعدة.",
     loginImageChoose: "اختيار صورة",
-    loginImageReset: "الرجوع إلى الرسم",
+    loginImageReset: "الرجوع إلى الخلفية الافتراضية",
     loginImageSaved: "تم حفظ صورة الدخول",
     backup: "النسخ الاحتياطي",
     backupSub: "نسخة من القاعدة في backend/data/backups (تلقائيا كل يوم).",

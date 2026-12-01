@@ -263,7 +263,7 @@ export const fr = {
     loginImageHelp:
       "Mettez une photo de votre boutique (devanture, rayons…). PNG, JPEG ou WebP : elle est redimensionnée et enregistrée dans la base.",
     loginImageChoose: "Choisir une photo",
-    loginImageReset: "Revenir à l'illustration",
+    loginImageReset: "Revenir au fond par défaut",
     loginImageSaved: "Image de connexion enregistrée",
     backup: "Sauvegarde",
     backupSub: "Copie de la base dans backend/data/backups (automatique chaque jour).",

@@ -35,41 +35,37 @@ export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
   if (session && !stay) return <Navigate to={session.role === "admin" ? "/dashboard" : "/pos"} />;
 
   return (
-    <div className="grid min-h-dvh bg-background lg:grid-cols-[1.05fr_1fr]">
-      {/* Picture: a banner on phones / tablets, a full-height panel on large screens. */}
-      <div className="relative h-44 overflow-hidden sm:h-56 lg:h-auto">
+    <div className="relative isolate flex min-h-dvh flex-col text-primary-foreground">
+      {/* Full-screen backdrop: theme gradient, or the shop photo chosen by the admin. */}
+      <div className="fixed inset-0 -z-10">
         <LoginPicture />
-        <div className="absolute inset-0 bg-gradient-to-t from-sidebar/70 via-transparent to-transparent lg:from-sidebar lg:via-sidebar/40" />
-        <div className="absolute inset-x-0 bottom-0 hidden p-10 text-sidebar-foreground lg:block">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sidebar/70 px-3 py-1 text-xs backdrop-blur">
-            <WifiOff className="size-3.5 text-sidebar-primary" /> {t("app.offline")}
-          </div>
-          <h2 className="max-w-md text-4xl font-extrabold leading-tight">{t("login.hero")}</h2>
-          <p className="mt-3 max-w-md text-sm text-sidebar-muted">{t("login.heroSub")}</p>
-        </div>
       </div>
 
-      <div className="flex flex-col bg-tiles px-5 py-6 sm:px-12 sm:py-8">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-brand text-primary-foreground shadow-lift">
-              <Store className="size-5" />
-            </div>
-            <div>
-              <div className="font-display text-xl font-bold leading-none">DragStore Pro</div>
-              <div className="mt-1 text-xs text-muted-foreground">{t("app.tagline")}</div>
-            </div>
+      <header className="flex items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/15 ring-1 ring-primary-foreground/25 backdrop-blur">
+            <Store className="size-5" />
           </div>
-          <Button variant="outline" size="sm" onClick={() => setLang(lang === "fr" ? "ar" : "fr")}>
-            <Languages /> {lang === "fr" ? "العربية" : "Français"}
-          </Button>
+          <div className="min-w-0">
+            <div className="font-display text-xl font-bold leading-none">DragStore Pro</div>
+            <div className="mt-1 truncate text-xs text-primary-foreground/75">{t("app.tagline")}</div>
+          </div>
         </div>
+        <button
+          type="button"
+          onClick={() => setLang(lang === "fr" ? "ar" : "fr")}
+          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary-foreground/15 px-4 text-sm font-medium ring-1 ring-primary-foreground/25 backdrop-blur transition-colors hover:bg-primary-foreground/25"
+        >
+          <Languages className="size-4" /> {lang === "fr" ? "العربية" : "Français"}
+        </button>
+      </header>
 
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-6 lg:py-10">
+      <main className="flex flex-1 items-center justify-center px-3 pb-6 sm:px-6">
+        <div className="w-full max-w-[440px] rounded-[1.75rem] bg-card p-6 text-card-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] ring-1 ring-black/5 sm:p-8">
           {!selected ? (
             <div className="animate-rise">
-              <h1 className="text-3xl font-extrabold">{t("login.title")}</h1>
-              <p className="mt-2 text-muted-foreground">{t("login.subtitle")}</p>
+              <h1 className="text-center text-3xl font-extrabold">{t("login.title")}</h1>
+              <p className="mt-2 text-center text-sm text-muted-foreground">{t("login.subtitle")}</p>
               <ProfilePicker onSelect={setSelected} />
               <CredentialsForm />
             </div>
@@ -79,7 +75,14 @@ export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
             <PinPad user={selected} onBack={() => setSelected(null)} />
           )}
         </div>
-      </div>
+      </main>
+
+      <footer className="flex flex-col items-center gap-1.5 px-4 pb-5 text-center text-xs text-primary-foreground/80">
+        <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/15 px-3 py-1 ring-1 ring-primary-foreground/20 backdrop-blur">
+          <WifiOff className="size-3.5" /> {t("app.offline")}
+        </span>
+        <span className="max-w-md">{t("login.heroSub")}</span>
+      </footer>
     </div>
   );
 }
@@ -120,27 +123,24 @@ function ProfilePicker({ onSelect }: { onSelect: (p: Profile) => void }) {
   if (profiles.data.length === 0) return null;
 
   return (
-    <div className="mt-8 grid gap-3">
+    <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
       {profiles.data.map((u) => (
         <button
           key={u.id}
           type="button"
           onClick={() => onSelect(u)}
-          className="group flex items-center gap-4 rounded-2xl border bg-card p-4 text-start shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
+          className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl border bg-muted/40 px-2 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary-soft hover:shadow-lift focus-visible:outline-2 focus-visible:outline-primary"
         >
           <Avatar name={u.displayName} hue={u.hue} size="lg" />
-          <div className="min-w-0 flex-1">
-            <div className="font-semibold">{u.displayName}</div>
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              {u.role === "admin" ? (
-                <ShieldCheck className="size-3.5" />
-              ) : (
-                <KeyRound className="size-3.5" />
-              )}
-              {t(`roles.${u.role}`)} · {u.role === "admin" ? t("login.password") : t("login.pin")}
-            </div>
+          <div className="line-clamp-2 w-full text-sm font-semibold leading-tight">{u.displayName}</div>
+          <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+            {u.role === "admin" ? (
+              <ShieldCheck className="size-3" />
+            ) : (
+              <KeyRound className="size-3" />
+            )}
+            {t(`roles.${u.role}`)}
           </div>
-          <ArrowLeft className="size-5 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-1 rtl:rotate-0 rtl:group-hover:-translate-x-1" />
         </button>
       ))}
     </div>
@@ -426,7 +426,10 @@ function PinKey(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
 function LoginPicture() {
   const image = useBranding().data?.loginImage;
   return image ? (
-    <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
+    <>
+      <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-br from-sidebar/80 via-sidebar/55 to-primary/70" />
+    </>
   ) : (
     <StoreIllustration className="absolute inset-0 size-full" />
   );

@@ -68,6 +68,18 @@ export const fr = {
     change: "Changer de profil",
     hero: "La caisse qui marche même sans internet.",
     heroSub: "Ventes, stock, factures et TVA tunisienne — stockés sur le serveur de votre magasin.",
+    showcaseTitle: "Tout pour l'entretien de la maison",
+    showcaseSub: "Détergents, lessive, peinture et accessoires — encaissés au scanner en un instant.",
+    packs: {
+      javel: "Eau de Javel",
+      vaisselle: "Liquide vaisselle",
+      lessive: "Lessive",
+      vitres: "Nettoyant vitres",
+      peinture: "Peinture",
+      eponges: "Éponges",
+      seau: "Seau & serpillière",
+      balai: "Balai",
+    },
   },
   dashboard: {
     title: "Tableau de bord",

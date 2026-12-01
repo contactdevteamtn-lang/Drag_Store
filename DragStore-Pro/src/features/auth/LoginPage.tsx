@@ -24,6 +24,7 @@ import { useSession } from "@/store/session";
 import { useUi } from "@/store/ui";
 import { cn } from "@/lib/utils";
 import { StoreIllustration } from "@/components/app/StoreIllustration";
+import { DrogueriePack, PACKS } from "@/components/app/DrogueriePacks";
 
 /** `stay`: render the form without redirecting after login (used by the phone scanner page). */
 export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
@@ -35,37 +36,56 @@ export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
   if (session && !stay) return <Navigate to={session.role === "admin" ? "/dashboard" : "/pos"} />;
 
   return (
-    <div className="relative isolate flex min-h-dvh flex-col text-primary-foreground">
-      {/* Full-screen backdrop: theme gradient, or the shop photo chosen by the admin. */}
-      <div className="fixed inset-0 -z-10">
-        <LoginPicture />
-      </div>
-
-      <header className="flex items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/15 ring-1 ring-primary-foreground/25 backdrop-blur">
-            <Store className="size-5" />
+    <div className="grid min-h-dvh bg-background lg:grid-cols-[1.15fr_1fr]">
+      {/* Droguerie showcase in the theme colours (or over the admin's shop photo). */}
+      <aside className="relative isolate overflow-hidden text-primary-foreground">
+        <div className="absolute inset-0 -z-10">
+          <LoginPicture />
+        </div>
+        <div className="flex h-full flex-col gap-5 px-5 pb-5 pt-5 sm:px-8 lg:gap-8 lg:p-10">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/15 ring-1 ring-primary-foreground/25 backdrop-blur">
+                <Store className="size-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-display text-xl font-bold leading-none">DragStore Pro</div>
+                <div className="mt-1 truncate text-xs text-primary-foreground/75">{t("app.tagline")}</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLang(lang === "fr" ? "ar" : "fr")}
+              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary-foreground/15 px-4 text-sm font-medium ring-1 ring-primary-foreground/25 backdrop-blur transition-colors hover:bg-primary-foreground/25 lg:hidden"
+            >
+              <Languages className="size-4" /> {lang === "fr" ? "العربية" : "Français"}
+            </button>
           </div>
-          <div className="min-w-0">
-            <div className="font-display text-xl font-bold leading-none">DragStore Pro</div>
-            <div className="mt-1 truncate text-xs text-primary-foreground/75">{t("app.tagline")}</div>
+
+          <div className="hidden lg:mt-auto lg:block">
+            <h2 className="max-w-lg font-display text-4xl font-extrabold leading-tight">{t("login.showcaseTitle")}</h2>
+            <p className="mt-3 max-w-lg text-primary-foreground/80">{t("login.showcaseSub")}</p>
+          </div>
+
+          <ProductShowcase />
+
+          <div className="hidden items-center gap-2 text-xs text-primary-foreground/80 lg:flex">
+            <WifiOff className="size-3.5" /> {t("app.offline")}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setLang(lang === "fr" ? "ar" : "fr")}
-          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary-foreground/15 px-4 text-sm font-medium ring-1 ring-primary-foreground/25 backdrop-blur transition-colors hover:bg-primary-foreground/25"
-        >
-          <Languages className="size-4" /> {lang === "fr" ? "العربية" : "Français"}
-        </button>
-      </header>
+      </aside>
 
-      <main className="flex flex-1 items-center justify-center px-3 pb-6 sm:px-6">
-        <div className="w-full max-w-[440px] rounded-[1.75rem] bg-card p-6 text-card-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] ring-1 ring-black/5 sm:p-8">
+      <main className="flex flex-col bg-tiles px-5 py-6 sm:px-12 sm:py-8">
+        <div className="hidden justify-end lg:flex">
+          <Button variant="outline" size="sm" onClick={() => setLang(lang === "fr" ? "ar" : "fr")}>
+            <Languages /> {lang === "fr" ? "العربية" : "Français"}
+          </Button>
+        </div>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center lg:py-10">
           {!selected ? (
             <div className="animate-rise">
-              <h1 className="text-center text-3xl font-extrabold">{t("login.title")}</h1>
-              <p className="mt-2 text-center text-sm text-muted-foreground">{t("login.subtitle")}</p>
+              <h1 className="text-3xl font-extrabold">{t("login.title")}</h1>
+              <p className="mt-2 text-muted-foreground">{t("login.subtitle")}</p>
               <ProfilePicker onSelect={setSelected} />
               <CredentialsForm />
             </div>
@@ -76,14 +96,34 @@ export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
           )}
         </div>
       </main>
-
-      <footer className="flex flex-col items-center gap-1.5 px-4 pb-5 text-center text-xs text-primary-foreground/80">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/15 px-3 py-1 ring-1 ring-primary-foreground/20 backdrop-blur">
-          <WifiOff className="size-3.5" /> {t("app.offline")}
-        </span>
-        <span className="max-w-md">{t("login.heroSub")}</span>
-      </footer>
     </div>
+  );
+}
+
+/** Shelf of droguerie products: a scrolling strip on phones, a 4×2 grid on large screens. */
+function ProductShowcase() {
+  const { t } = useFormat();
+  return (
+    <ul className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0">
+      {PACKS.map((kind, i) => (
+        <li
+          key={kind}
+          className="w-28 shrink-0 snap-start rounded-2xl bg-card p-2 text-card-foreground shadow-lift ring-1 ring-black/5 sm:w-32 lg:w-auto lg:p-2.5"
+        >
+          <div
+            className={cn(
+              "flex aspect-square items-center justify-center rounded-xl",
+              i % 2 ? "bg-accent-soft" : "bg-primary-soft",
+            )}
+          >
+            <DrogueriePack kind={kind} className="size-[86%]" />
+          </div>
+          <div className="truncate px-1 pt-2 text-center text-xs font-semibold sm:text-sm">
+            {t(`login.packs.${kind}`)}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

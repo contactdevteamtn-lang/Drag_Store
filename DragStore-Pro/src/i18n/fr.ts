@@ -68,6 +68,14 @@ export const fr = {
     change: "Changer de profil",
     hero: "La caisse qui marche même sans internet.",
     heroSub: "Ventes, stock, factures et TVA tunisienne — stockés sur le serveur de votre magasin.",
+    panelTitle: "Votre droguerie, simplement gérée.",
+    panelSub: "Encaissez au scanner, suivez votre stock et vos crédits clients — tout reste sur le serveur de votre magasin.",
+    features: {
+      scan: "Encaissement rapide au scanner",
+      stock: "Alertes de rupture et de stock bas",
+      credit: "Suivi des crédits clients",
+      offline: "Fonctionne même sans internet",
+    },
   },
   dashboard: {
     title: "Tableau de bord",

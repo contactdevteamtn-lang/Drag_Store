@@ -3,6 +3,7 @@ import { Navigate } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowLeft,
+  CheckCircle2,
   Delete,
   KeyRound,
   Languages,
@@ -35,59 +36,25 @@ export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
   if (session && !stay) return <Navigate to={session.role === "admin" ? "/dashboard" : "/pos"} />;
 
   return (
-    <div className="grid min-h-dvh grid-rows-[auto_1fr] bg-background lg:grid-cols-[1.15fr_1fr] lg:grid-rows-1">
-      {/* Theme-coloured panel with the app name (or the admin's shop photo behind it). */}
-      <aside className="relative isolate overflow-hidden text-primary-foreground">
-        <div className="absolute inset-0 -z-10">
-          <LoginPicture />
-        </div>
-        <div className="flex h-full flex-col px-5 py-5 sm:px-8 lg:p-10">
-          {/* Phones / tablets: compact banner. */}
-          <div className="flex items-center justify-between gap-3 lg:hidden">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/15 ring-1 ring-primary-foreground/25 backdrop-blur">
-                <Store className="size-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="font-display text-2xl font-extrabold leading-none">DragStore Pro</div>
-                <div className="mt-1 truncate text-xs text-primary-foreground/75">{t("app.tagline")}</div>
-              </div>
+    <div className="flex min-h-dvh bg-card lg:p-3">
+      {/* Form side (start). */}
+      <main className="flex w-full flex-col px-5 py-5 sm:px-10 sm:py-7 lg:w-[46%] lg:px-14 xl:px-20">
+        <header className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <Store className="size-5" />
             </div>
-            <button
-              type="button"
-              onClick={() => setLang(lang === "fr" ? "ar" : "fr")}
-              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary-foreground/15 px-4 text-sm font-medium ring-1 ring-primary-foreground/25 backdrop-blur transition-colors hover:bg-primary-foreground/25"
-            >
-              <Languages className="size-4" /> {lang === "fr" ? "العربية" : "Français"}
-            </button>
+            <span className="truncate font-display text-lg font-bold">DragStore Pro</span>
           </div>
-
-          {/* Large screens: the app name, big and centred. */}
-          <div className="hidden flex-1 flex-col items-center justify-center text-center lg:flex">
-            <div className="flex size-24 items-center justify-center rounded-[2rem] bg-primary-foreground/15 ring-1 ring-primary-foreground/25 backdrop-blur">
-              <Store className="size-11" />
-            </div>
-            <h2 className="mt-8 font-display text-6xl font-extrabold tracking-tight xl:text-7xl">
-              DragStore Pro
-            </h2>
-            <p className="mt-4 text-lg text-primary-foreground/80">{t("app.tagline")}</p>
-          </div>
-          <div className="hidden items-center justify-center gap-2 text-xs text-primary-foreground/75 lg:flex">
-            <WifiOff className="size-3.5" /> {t("app.offline")}
-          </div>
-        </div>
-      </aside>
-
-      <main className="flex flex-col bg-tiles px-5 py-6 sm:px-12 sm:py-8">
-        <div className="hidden justify-end lg:flex">
           <Button variant="outline" size="sm" onClick={() => setLang(lang === "fr" ? "ar" : "fr")}>
             <Languages /> {lang === "fr" ? "العربية" : "Français"}
           </Button>
-        </div>
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center lg:py-10">
+        </header>
+
+        <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-8">
           {!selected ? (
             <div className="animate-rise">
-              <h1 className="text-3xl font-extrabold">{t("login.title")}</h1>
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t("login.title")}</h1>
               <p className="mt-2 text-muted-foreground">{t("login.subtitle")}</p>
               <ProfilePicker onSelect={setSelected} />
               <CredentialsForm />
@@ -98,7 +65,41 @@ export function LoginPage({ stay = false }: { stay?: boolean } = {}) {
             <PinPad user={selected} onBack={() => setSelected(null)} />
           )}
         </div>
+
+        <footer className="flex items-center justify-center gap-2 text-xs text-muted-foreground lg:justify-start">
+          <WifiOff className="size-3.5" /> {t("app.offline")}
+        </footer>
       </main>
+
+      {/* Brand panel (end): rounded, theme colours, no picture. */}
+      <aside className="relative isolate hidden flex-1 overflow-hidden rounded-[2rem] text-primary-foreground lg:flex">
+        <div className="absolute inset-0 -z-10">
+          <LoginPicture />
+        </div>
+        <div className="flex w-full flex-col justify-between p-12 xl:p-16">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-primary-foreground/15 px-3.5 py-1.5 text-xs font-medium ring-1 ring-primary-foreground/25 backdrop-blur">
+            <Store className="size-3.5" /> {t("app.tagline")}
+          </div>
+
+          <div>
+            <h2 className="font-display text-6xl font-extrabold tracking-tight xl:text-7xl">DragStore Pro</h2>
+            <p className="mt-5 max-w-lg text-2xl font-semibold leading-snug">{t("login.panelTitle")}</p>
+            <p className="mt-3 max-w-lg text-primary-foreground/75">{t("login.panelSub")}</p>
+          </div>
+
+          <ul className="grid max-w-xl grid-cols-2 gap-3">
+            {(["scan", "stock", "credit", "offline"] as const).map((k) => (
+              <li
+                key={k}
+                className="flex items-center gap-3 rounded-2xl bg-primary-foreground/10 px-4 py-3 text-sm font-medium ring-1 ring-primary-foreground/15 backdrop-blur"
+              >
+                <CheckCircle2 className="size-5 shrink-0 text-accent" />
+                {t(`login.features.${k}`)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
     </div>
   );
 }

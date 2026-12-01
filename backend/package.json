@@ -1,0 +1,30 @@
+{
+  "name": "dragstore-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for DragStore Pro (POS & ERP) — Express + MongoDB",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "restore": "node --env-file-if-exists=.env src/scripts/restore.ts"
+  },
+  "dependencies": {
+    "bson": "^6.10.4",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "mongodb": "^6.22.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "mongodb-memory-server": "^10.4.3",
+    "typescript": "^5.8.3"
+  }
+}

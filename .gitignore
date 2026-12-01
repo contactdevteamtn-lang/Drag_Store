@@ -1,0 +1,21 @@
+# Secrets — never commit
+.env
+.env.*
+**/.env
+
+# Dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+
+# Local data and backups
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Archives, logs, editor files
+*.zip
+*.log
+.DS_Store
+.idea/

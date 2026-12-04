@@ -21,7 +21,14 @@ const loginSchema = z
     path: ["username"],
   });
 
-export function authRouter(deps: { db: DB; sessions: SessionStore; cookieSecure: boolean; sessionTtlMs: number }) {
+export function authRouter(deps: {
+  db: DB;
+  sessions: SessionStore;
+  cookieSecure: boolean;
+  sessionTtlMs: number;
+  /** Interface hosted on another domain (CORS_ORIGINS): the cookie must be sent cross-site. */
+  crossSite?: boolean;
+}) {
   const { db, sessions } = deps;
   const router = Router();
   // Per account: 5 failures -> lock (a 4-digit PIN has only 10 000 values).
@@ -31,8 +38,9 @@ export function authRouter(deps: { db: DB; sessions: SessionStore; cookieSecure:
 
   const cookieOptions: CookieOptions = {
     httpOnly: true,
-    secure: deps.cookieSecure,
-    sameSite: "strict",
+    // Cross-site cookies require SameSite=None, which browsers only accept with Secure.
+    secure: deps.crossSite ? true : deps.cookieSecure,
+    sameSite: deps.crossSite ? "none" : "strict",
     path: "/",
   };
 

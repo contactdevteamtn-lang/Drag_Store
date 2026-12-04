@@ -7,7 +7,9 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 /**
  * CSRF defence in depth (on top of the SameSite=Strict session cookie):
  *  1. state-changing requests must carry JSON (an HTML <form> cannot send application/json cross-site);
- *  2. if the browser sends Origin, it must be this server's origin or an allow-listed one.
+ *  2. if the browser sends Origin, it must be this server's host or an allow-listed origin.
+ *     The host is compared, not the scheme: behind an HTTPS proxy (Render…) the app may see
+ *     http while the browser says https. A cross-site page can never have this server's host.
  */
 export function csrfGuard(allowedOrigins: string[]): RequestHandler {
   const allowed = new Set(allowedOrigins);
@@ -15,13 +17,22 @@ export function csrfGuard(allowedOrigins: string[]): RequestHandler {
     if (SAFE_METHODS.has(req.method)) return next();
     const origin = req.headers.origin;
     if (origin) {
-      const self = `${req.protocol}://${req.get("host")}`;
-      if (origin !== self && !allowed.has(origin)) return next(forbidden("Origine non autorisée"));
+      if (!allowed.has(origin) && originHost(origin) !== req.get("host")) {
+        return next(forbidden("Origine non autorisée"));
+      }
     }
     const hasBody = Number(req.headers["content-length"] ?? 0) > 0 || req.headers["transfer-encoding"] !== undefined;
     if (hasBody && !req.is("application/json")) return next(new HttpError(415, "UNSUPPORTED_MEDIA_TYPE", "JSON attendu"));
     next();
   };
+}
+
+function originHost(origin: string): string | null {
+  try {
+    return new URL(origin).host;
+  } catch {
+    return null;
+  }
 }
 
 /** Explicit CORS for allow-listed origins only (credentials allowed). Same-origin needs none of this. */

@@ -81,7 +81,13 @@ export function createApp(config: Config, db: DB, services: Partial<AppServices>
     await db.db.command({ ping: 1 });
     res.json({ status: "ok" });
   });
-  api.use("/auth", authRouter({ db, sessions, cookieSecure: config.cookieSecure, sessionTtlMs: config.sessionTtlMs }));
+  api.use("/auth", authRouter({
+      db,
+      sessions,
+      cookieSecure: config.cookieSecure,
+      sessionTtlMs: config.sessionTtlMs,
+      crossSite: config.corsOrigins.length > 0,
+    }));
   api.use("/products", requireAuth, productsRouter(db));
   api.use("/sales", requireAuth, salesRouter(db));
   api.use("/customers", requireAuth, customersRouter(db));

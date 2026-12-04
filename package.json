@@ -1,0 +1,13 @@
+{
+  "name": "dragstore",
+  "private": true,
+  "description": "DragStore Pro — déploiement en un seul service (Render, Railway…) : l'API Node sert aussi l'interface construite.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "npm ci --prefix backend --omit=dev && npm ci --prefix DragStore --include=dev && npm run build --prefix DragStore",
+    "build": "npm run build --prefix DragStore",
+    "start": "npm start --prefix backend"
+  }
+}

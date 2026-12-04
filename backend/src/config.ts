@@ -7,8 +7,8 @@ const bool = z
   .transform((v) => (v === undefined || v === "" ? undefined : v === "true" || v === "1"));
 
 const schema = z.object({
-  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  HOST: z.string().default("127.0.0.1"),
+  NODE_ENV: z.enum(["development", "production", "test"]).optional(),
+  HOST: z.string().optional(),
   PORT: z.coerce.number().int().min(0).max(65535).default(4000),
   MONGODB_URI: z
     .string()
@@ -66,28 +66,31 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     throw new Error(`Invalid environment configuration:\n${issues}`);
   }
   const e = parsed.data;
-  const prod = e.NODE_ENV === "production";
+  // Hosted platforms (Render…) put the app behind an HTTPS proxy and route to 0.0.0.0:$PORT.
+  const hosted = Boolean(env.RENDER);
+  const nodeEnv = e.NODE_ENV ?? (hosted ? "production" : "development");
+  const prod = nodeEnv === "production";
   if (Boolean(e.HTTPS_CERT_FILE) !== Boolean(e.HTTPS_KEY_FILE)) {
     throw new Error("Invalid environment configuration: set both HTTPS_CERT_FILE and HTTPS_KEY_FILE, or neither.");
   }
   const https = e.HTTPS_CERT_FILE ? { certFile: path.resolve(e.HTTPS_CERT_FILE), keyFile: path.resolve(e.HTTPS_KEY_FILE) } : null;
   return {
-    env: e.NODE_ENV,
-    host: e.HOST,
+    env: nodeEnv,
+    host: e.HOST ?? (hosted ? "0.0.0.0" : "127.0.0.1"),
     port: e.PORT,
     mongoUri: e.MONGODB_URI,
     mongoDb: e.MONGODB_DB,
     corsOrigins: e.CORS_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean),
     sessionTtlMs: e.SESSION_TTL_HOURS * 3_600_000,
     cookieSecure: e.COOKIE_SECURE ?? (prod || https !== null),
-    trustProxy: e.TRUST_PROXY ?? false,
+    trustProxy: e.TRUST_PROXY ?? hosted,
     seedDemo: e.SEED_DEMO ?? !prod,
     adminUsername: e.ADMIN_USERNAME.toLowerCase(),
     adminPassword: e.ADMIN_PASSWORD,
     allowDemoReset: e.ALLOW_DEMO_RESET ?? !prod,
     staticDir: path.resolve(e.STATIC_DIR),
     backupDir: path.resolve(e.BACKUP_DIR),
-    backupIntervalMs: e.NODE_ENV === "test" ? 0 : e.BACKUP_INTERVAL_HOURS * 3_600_000,
+    backupIntervalMs: nodeEnv === "test" ? 0 : e.BACKUP_INTERVAL_HOURS * 3_600_000,
     backupKeep: e.BACKUP_KEEP,
     https,
   };

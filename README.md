@@ -5,7 +5,7 @@ Caisse et gestion pour une droguerie de quartier en Tunisie : ventes au comptant
 
 | Dossier                           | Contenu                                                      |
 | --------------------------------- | ------------------------------------------------------------ |
-| [`DragStore-Pro/`](DragStore-Pro) | Interface : React (Vite, TanStack Router/Query, Tailwind)    |
+| [`DragStore/`](DragStore)         | Interface : React (Vite, TanStack Router/Query, Tailwind)    |
 | [`backend/`](backend)             | Serveur : Node 24, Express 5, MongoDB |
 | `demarrer-dragstore.bat`          | Démarrage du serveur sous Windows (production)               |
 | `DragStore-Pro.zip`               | L'export d'origine du frontend, non modifié                  |
@@ -17,7 +17,7 @@ Node.js **24 ou plus récent** est nécessaire. Renseignez d'abord la connexion 
 
 ```sh
 cd backend && npm install && npm run dev          # API sur :4000, données de démo au 1er démarrage
-cd DragStore-Pro && npm install && npm run dev    # interface sur http://localhost:5173
+cd DragStore && npm install && npm run dev    # interface sur http://localhost:5173
 ```
 
 Comptes de démo : `admin` / `admin123`, `vendeur1` / PIN `1234`, `vendeur2` / PIN `5678`.
@@ -30,7 +30,7 @@ Pour tester avec un téléphone sur le même Wi-Fi, utilisez `npm run dev:lan` �
 
 ## Mettre en production (PC du magasin)
 
-1. `cd DragStore-Pro && npm ci && npm run build`
+1. `cd DragStore && npm ci && npm run build`
 2. `cd backend && npm ci --omit=dev`, puis dans `backend/.env` : `NODE_ENV=production`,
    `MONGODB_URI=`, `ADMIN_PASSWORD=` (10 caractères minimum, sert au premier démarrage sur une
    base vide), `HOST=0.0.0.0`.

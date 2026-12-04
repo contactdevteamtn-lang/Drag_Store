@@ -42,7 +42,7 @@ On the first start with an empty database:
 ## Production
 
 ```sh
-cd ../DragStore-Pro && npm ci && npm run build      # builds the UI into DragStore-Pro/dist
+cd ../DragStore && npm ci && npm run build      # builds the UI into DragStore/dist
 cd ../backend && npm ci --omit=dev
 # .env: NODE_ENV=production, MONGODB_URI=…, ADMIN_PASSWORD=… (first start only), HOST=0.0.0.0
 npm start

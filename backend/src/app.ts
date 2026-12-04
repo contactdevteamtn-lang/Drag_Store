@@ -117,8 +117,8 @@ export function createApp(config: Config, db: DB, services: Partial<AppServices>
         .type("text/plain; charset=utf-8")
         .send(
           "DragStore API OK — interface non buildée.\n" +
-            "Développement : lancez le frontend (cd DragStore-Pro && npm run dev) puis ouvrez http://localhost:5173\n" +
-            `Production : cd DragStore-Pro && npm run build (dossier attendu : ${config.staticDir})\n`,
+            "Développement : lancez le frontend (cd DragStore && npm run dev) puis ouvrez http://localhost:5173\n" +
+            `Production : cd DragStore && npm run build (dossier attendu : ${config.staticDir})\n`,
         );
     });
   }

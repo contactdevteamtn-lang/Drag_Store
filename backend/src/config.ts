@@ -27,7 +27,7 @@ const schema = z.object({
   ADMIN_USERNAME: z.string().trim().default("admin"),
   ADMIN_PASSWORD: z.string().default(""),
   ALLOW_DEMO_RESET: bool,
-  STATIC_DIR: z.string().default("../DragStore-Pro/dist"),
+  STATIC_DIR: z.string().default("../DragStore/dist"),
   BACKUP_DIR: z.string().default("./data/backups"),
   BACKUP_INTERVAL_HOURS: z.coerce.number().min(0).max(24 * 30).default(24),
   BACKUP_KEEP: z.coerce.number().int().min(1).max(365).default(14),

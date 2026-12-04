@@ -1,6 +1,6 @@
 import type { Millimes, VatLine, VatRate } from "./types.ts";
 
-// Keep in sync with DragStore-Pro/src/utils/invoice.ts (the till previews totals with the same maths;
+// Keep in sync with DragStore/src/utils/invoice.ts (the till previews totals with the same maths;
 // the server's result is the one that gets stored and printed).
 
 export interface PricedLine {

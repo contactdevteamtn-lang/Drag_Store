@@ -35,7 +35,18 @@ export function setUnauthorizedHandler(fn: () => void) {
   onUnauthorized = fn;
 }
 
-const BASE = (import.meta.env["VITE_API_URL"] as string | undefined)?.replace(/\/$/, "") ?? "/api";
+/**
+ * API base URL. Empty (default): same origin, `/api` (served by the backend or the Vite proxy).
+ * Interface hosted elsewhere (Vercel…): VITE_API_URL=https://my-api.onrender.com — with or
+ * without the trailing `/api`.
+ */
+function apiBase(raw: string | undefined): string {
+  const url = (raw ?? "").trim().replace(/\/+$/, "");
+  if (!url) return "/api";
+  return url.endsWith("/api") ? url : `${url}/api`;
+}
+
+const BASE = apiBase(import.meta.env["VITE_API_URL"] as string | undefined);
 
 async function request<T>(
   method: string,

@@ -8,6 +8,7 @@
   "scripts": {
     "postinstall": "npm ci --prefix backend --omit=dev && npm ci --prefix DragStore --include=dev && npm run build --prefix DragStore",
     "build": "npm run build --prefix DragStore",
-    "start": "npm start --prefix backend"
+    "start": "npm start --prefix backend",
+    "dev": "npm start --prefix backend"
   }
 }

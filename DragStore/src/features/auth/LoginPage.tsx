@@ -137,7 +137,7 @@ function ProfilePicker({ onSelect }: { onSelect: (p: Profile) => void }) {
     );
   }
 
-  if (profiles.data.length === 0) return null;
+  if (!Array.isArray(profiles.data) || profiles.data.length === 0) return null;
 
   return (
     <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">

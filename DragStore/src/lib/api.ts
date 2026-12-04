@@ -71,6 +71,11 @@ async function request<T>(
     throw new ApiError(0, "NETWORK_ERROR", "Serveur injoignable");
   }
   if (res.status === 204) return undefined as T;
+  // A 200 that is not JSON means the request did not reach the API (e.g. a static host such as
+  // Vercel answered with index.html because VITE_API_URL was missing at build time).
+  if (res.ok && !res.headers.get("content-type")?.includes("application/json")) {
+    throw new ApiError(0, "NOT_AN_API", "Serveur injoignable (l'adresse de l'API est incorrecte)");
+  }
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = (data as { error?: { code?: string; message?: string } } | null)?.error;
